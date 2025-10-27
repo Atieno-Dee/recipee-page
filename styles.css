@@ -1,0 +1,171 @@
+/* Front-end style guide tokens (colors, fonts) */
+:root{
+  --white: hsl(0,0%,100%);
+  --stone-100: hsl(30,54%,90%);
+  --stone-150: hsl(30,18%,87%);
+  --stone-600: hsl(30,10%,34%);
+  --stone-900: hsl(24,5%,18%);
+  --brown-800: hsl(14,45%,36%);
+  --rose-800: hsl(332,51%,32%);
+  --rose-50: hsl(330,100%,98%);
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-serif: "Young Serif", Georgia, serif;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Outfit-Regular.ttf') format('ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Outfit-Bold.ttf') format('ttf');
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* Reset + base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--stone-100);
+  color: var(--stone-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Outer container that constrains everything to viewport */
+.page { width:100%; display:flex; align-items:center; justify-content:center; }
+
+/* Container: controls visible area of both cards */
+.container {
+  position: relative;
+  width: min(680px, 95%);
+  max-height: calc(100vh - 36px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* BACKGROUND CARD - slightly smaller so it peeks behind */
+.background-card {
+  position: absolute;
+  top: 35px;           /* move it further down */
+  left: 35px;          /* move it further right */
+  right: -20px;        /* slight horizontal offset */
+  bottom: -20px;       /* slight vertical offset */
+  background: var(--stone-150);
+  border-radius: 20px;
+  z-index: 0;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08); /* stronger shadow for contrast */
+  opacity: 1;          /* make sure it’s visible */
+  transform: translateZ(0);
+}
+
+
+.card {
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Image: reduce height so content fits */
+.recipe-img{
+  width:100%;
+  height:34%;            /* smaller than before so more room for text */
+  object-fit:cover;
+  display:block;
+}
+
+/* Card body: flexible area */
+.card-body{
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  /* ensure text shrinks if needed but stays visible */
+  font-size: clamp(13px, 1.6vw, 15px);
+  line-height:1.4;
+}
+
+/* Headings */
+h1{
+  font-family:var(--font-serif);
+  font-size: clamp(16px, 2.2vw, 20px);
+  color:var(--stone-900);
+  margin-bottom:2px;
+}
+
+.intro{
+  font-size:0.92rem;
+  color:var(--stone-600);
+}
+
+/* Prep box */
+.prep-time{
+  background:var(--rose-50);
+  padding:10px;
+  border-radius:10px;
+}
+
+.prep-time h3{
+  font-size:14px;
+  color:var(--rose-800);
+  margin-bottom:6px;
+}
+
+/* Sections compact */
+.section h2{
+  font-family:var(--font-serif);
+  color:var(--brown-800);
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+/* Lists and table (compact spacing) */
+ul, ol{
+  padding-left:16px;
+  margin-bottom:6px;
+}
+
+li{ margin-bottom:6px; font-size:0.95em; }
+
+table{ width:100%; border-collapse:collapse; font-size:0.95em; }
+td{ padding:6px 0; border-bottom:1px solid var(--stone-150); }
+td:last-child{ text-align:right; color:var(--brown-800); font-weight:600; }
+
+/* Make sure nothing spills: clamp sizes, reduce gaps */
+@media (max-width: 420px) {
+  .container{ width:95%; max-height: calc(100vh - 20px); }
+  .background-card{ top:12px; left:12px; right:-8px; bottom:-8px; border-radius:14px; }
+  .card{ border-radius:14px; }
+  .recipe-img{ height:36%; }
+  .card-body{ padding:12px 12px; gap:6px; font-size:13px; line-height:1.35; }
+  h1{ font-size:18px; }
+}
+
+/* If user viewport is extremely short, reduce image and padding to keep everything visible */
+@media (max-height: 640px) {
+  .recipe-img{ height:30%; }
+  .card-body{ padding:10px 12px; }
+  .background-card{ top:12px; left:12px; }
+}
